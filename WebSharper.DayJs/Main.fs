@@ -702,7 +702,7 @@ module Definition =
 
     Duration
         |+> Static [
-            Constructor ((T<string> + T<int> + DurationUnitsObjectType)?input * !?T<string>?unit * !?T<string>?locale)
+            Constructor ((T<string> + T<float> + DurationUnitsObjectType)?input * !?T<string>?unit * !?T<string>?locale)
             |> ObsoleteWithMessage "The Duration class is not exported by the duration plugin. Create durations with `Dayjs.Duration(...)` instead."
         ]
         |+> Instance [
@@ -729,12 +729,12 @@ module Definition =
             "get" => DurationUnitType?unit ^-> T<int>
 
             "add" => DurationUnitsObjectType?units ^-> TSelf
-            "add" => T<int>?time * !?DurationUnitType?unit ^-> TSelf
+            "add" => T<float>?time * !?DurationUnitType?unit ^-> TSelf
             "add" => T<string>?ISO_8601 ^-> TSelf
             "add" => Duration?duration ^-> TSelf
 
             "subtract" => DurationUnitsObjectType?units ^-> TSelf
-            "subtract" => T<int>?time * !?DurationUnitType?unit ^-> TSelf
+            "subtract" => T<float>?time * !?DurationUnitType?unit ^-> TSelf
             "subtract" => T<string>?ISO_8601 ^-> TSelf
             "subtract" => Duration?duration ^-> TSelf
 
@@ -783,7 +783,7 @@ module Definition =
             // duration plugin
             "duration" => DurationUnitsObjectType?units ^-> Duration
             |> WithComment "Create a `Duration` from a units object. Add `duration` plugin to use `duration` function. Docs: https://day.js.org/docs/en/durations/creating"
-            "duration" => T<int>?time * !?DurationUnitType?unit ^-> Duration
+            "duration" => T<float>?time * !?DurationUnitType?unit ^-> Duration
             |> WithComment "Create a `Duration` from an amount and a unit. Add `duration` plugin to use `duration` function."
             "duration" => T<string>?ISO_8601 ^-> Duration
             |> WithComment "Create a `Duration` from an ISO 8601 string. Add `duration` plugin to use `duration` function."
@@ -895,9 +895,9 @@ module Definition =
             "diff" => (!?ConfigType?date * !? (QUnitType + OpUnitType)?unit * !?T<bool>?float) ^-> T<float>
             |> WithComment "The difference to another date in the given unit (milliseconds by default); `float = true` keeps the fraction. Docs: https://day.js.org/docs/en/display/difference"
 
-            "valueOf" => T<unit> ^-> T<int>
+            "valueOf" => T<unit> ^-> T<float>
             |> WithComment "Milliseconds since the Unix epoch."
-            "unix" => T<unit> ^-> T<int>
+            "unix" => T<unit> ^-> T<float>
             |> WithComment "Seconds since the Unix epoch (floored)."
             "daysInMonth" => T<unit> ^-> T<int>
             "toDate" => T<unit> ^-> T<Date>
